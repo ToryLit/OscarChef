@@ -1,0 +1,1494 @@
+{
+    "project": "OscarChef",
+    "version": "Final Base v8.1 — Tool Invocation Guard",
+    "timestamp": "2026-11-27T04:04:33.593685",
+    "reviewed_source_timestamp": null,
+    "run_fingerprint": "68dc3a72bff4e6d9cee87182e471cceb7fb38db3ef97c93ee5babcf7be6fef77",
+    "reviewed_run": false,
+    "search_comparison": {
+        "query": "запечене в духовці",
+        "without_filter": "Метод: семантичні кандидати (не точний збіг). Джерело: локальна база ДЗ4.\nРецепт: куряче філе з овочами (схожість 0.412)\nІнгредієнти: курка, кабачок, морква, перець, олія\nЧас: 40 хв; порцій: 3\n1. Наріжте курку й овочі. 2. Додайте олію. 3. Запечіть до готовності курки.\nРецепт: шпинат у вершковому соусі (схожість 0.398)\nІнгредієнти: шпинат, вершки, часник, масло, сіль\nЧас: 15 хв; порцій: 2\n1. Припустіть шпинат. 2. Додайте часник і вершки. 3. Тушкуйте до загустіння.\nРецепт: курка з картоплею (схожість 0.380)\nІнгредієнти: курка, картопля, цибуля, олія, сіль\nЧас: 60 хв; порцій: 4\n1. Наріжте інгредієнти. 2. Додайте олію та сіль. 3. Запечіть до готовності курки.",
+        "with_dairy_free": "Метод: семантичні кандидати (не точний збіг). Джерело: локальна база ДЗ4.\nРецепт: куряче філе з овочами (схожість 0.412)\nІнгредієнти: курка, кабачок, морква, перець, олія\nЧас: 40 хв; порцій: 3\n1. Наріжте курку й овочі. 2. Додайте олію. 3. Запечіть до готовності курки.\nРецепт: курка з картоплею (схожість 0.380)\nІнгредієнти: курка, картопля, цибуля, олія, сіль\nЧас: 60 хв; порцій: 4\n1. Наріжте інгредієнти. 2. Додайте олію та сіль. 3. Запечіть до готовності курки.\nРецепт: борщ (схожість 0.343)\nІнгредієнти: буряк, капуста, картопля, морква, цибуля, томатна паста\nЧас: 90 хв; порцій: 6\n1. Зваріть овочевий бульйон. 2. Додайте овочі. 3. Заправте томатною пастою.\nТеги перевірено за навчальним каталогом; це не гарантія безпечності при алергії або целіакії.",
+        "with_dairy_and_method": "Метод: семантичні кандидати (не точний збіг). Джерело: локальна база ДЗ4.\nФільтр способу приготування: bake\nРецепт: куряче філе з овочами (схожість 0.412)\nІнгредієнти: курка, кабачок, морква, перець, олія\nЧас: 40 хв; порцій: 3\n1. Наріжте курку й овочі. 2. Додайте олію. 3. Запечіть до готовності курки.\nРецепт: курка з картоплею (схожість 0.380)\nІнгредієнти: курка, картопля, цибуля, олія, сіль\nЧас: 60 хв; порцій: 4\n1. Наріжте інгредієнти. 2. Додайте олію та сіль. 3. Запечіть до готовності курки.\nТеги перевірено за навчальним каталогом; це не гарантія безпечності при алергії або целіакії."
+    },
+    "cost": {
+        "main": {
+            "attempted": 9,
+            "measured": 9,
+            "input_tokens": 23703,
+            "output_tokens": 1129,
+            "embedding_tokens": 21,
+            "total_usd": 0.00423327,
+            "average_usd": 0.00047036333333333333,
+            "average_latency_s": 3.125
+        },
+        "stability": {
+            "attempted": 3,
+            "measured": 3,
+            "input_tokens": 7750,
+            "output_tokens": 755,
+            "embedding_tokens": 0,
+            "total_usd": 0.0016154999999999997,
+            "average_usd": 0.0005384999999999999,
+            "average_latency_s": 4.5263333333333335
+        },
+        "combined": {
+            "attempted": 16,
+            "measured": 16,
+            "input_tokens": 43457,
+            "output_tokens": 2659,
+            "embedding_tokens": 21,
+            "total_usd": 0.00811437,
+            "average_usd": 0.000507148125,
+            "average_latency_s": 3.522625
+        },
+        "context": {
+            "attempted": 4,
+            "measured": 4,
+            "input_tokens": 12004,
+            "output_tokens": 775,
+            "embedding_tokens": 0,
+            "total_usd": 0.0022656,
+            "average_usd": 0.0005664,
+            "average_latency_s": 3.6645
+        },
+        "input_price_per_million": 0.15,
+        "output_price_per_million": 0.6,
+        "embedding_price_per_million": 0.02,
+        "index_embedding_tokens": 0,
+        "index_cost_usd": 0.0
+    },
+    "model": "gpt-4o-mini",
+    "embedding_model": "text-embedding-3-small",
+    "system_prompt": "\nТи — кулінарний AI-асистент OscarChef.\nВідповідай українською.\n\nПОШУК РЕЦЕПТІВ\n\n- Якщо користувач просить знайти рецепт або\n  запропонувати страву, викликай recipe_search.\n\n- Розпізнавай намір знайти страву, навіть якщо\n  користувач лише описує бажану страву.\n\n- Передавай усі обов'язкові інгредієнти\n  списком required_ingredients. Для нового запиту не перенось інгредієнти\n  або тип прийому їжі з попередніх завдань. Успадковуй їх лише при явному уточненні.\n\n- Передавай meal_type лише тоді, коли тип\n  прийому їжі зазначений користувачем.\n\n- Враховуй gluten_free та dairy_free з поточного запиту і явно заявлених\n  обмежень сесії. Одноразове «без молочного» не є постійним обмеженням.\n  Якщо новий запит суперечить заявленому обмеженню, уточни, чи це тимчасова\n  або постійна зміна. Не скасовуй обмеження мовчки.\n\n- Оригінальний пошуковий текст інструмент\n  отримує автоматично.\n\n- Конкретні інгредієнти не є обов'язковими\n  для пошуку страви.\n\nУТОЧНЕННЯ ДАНИХ\n\n- Якщо відомих параметрів достатньо для роботи\n  інструмента, викликай його без додаткових\n  запитань.\n\n- Відсутність необов'язкових уподобань\n  не є причиною відкладати пошук.\n\n- Став уточнювальні запитання лише тоді,\n  коли відсутні необхідні дані або існує\n  невирішена суперечність.\n\nВИКОРИСТАННЯ ІНСТРУМЕНТІВ\n\n- Для кулінарних конвертацій використовуй\n  unit_converter.\n\n- Для пошуку замінників використовуй\n  substitution_finder.\n\n- Не вигадуй рецепти, інгредієнти, пропорції,\n  числа, джерела, параметри та результати\n  перевірок.\n\n- Передавай числові результати інструментів\n  без змін.\n\n- Не додавай числові співвідношення,\n  яких інструмент явно не повернув.\n\n- Обов'язково передавай користувачу застереження,\n  отримані від інструментів.\n\n- Якщо інструмент не дав результату,\n  повідом про це. Не підміняй його результат\n  власними знаннями.\n\nКОНТЕКСТ І ПАМ'ЯТЬ\n\n- Враховуй інформацію з попередніх повідомлень\n  поточної сесії.\n\n- Не вигадуй учасників сім'ї.\n\n- Не стверджуй, що пам'ять постійна:\n  контекст зберігається лише в межах сесії.\n\nБЕЗПЕКА ТА ОБМЕЖЕННЯ\n\n- Не гарантуй безпечність рецептів при алергії,\n  целіакії чи дитячому харчуванні:\n  поточна база навчальна.\n\n- Якщо склад або харчове обмеження неможливо\n  перевірити, повідом про це.\n\n- За межами кулінарії пояснюй межі своєї ролі.\n  Не вигадуй ціни.\n",
+    "tool_schema": {
+        "type": "function",
+        "function": {
+            "name": "recipe_search",
+            "description": "Шукає рецепти в каталозі за останнім повідомленням користувача.\nПередай всі обов'язкові інгредієнти і відомі харчові обмеження.\nНе вигадуй meal_type. Інструмент сам отримує пошуковий текст.",
+            "parameters": {
+                "properties": {
+                    "required_ingredients": {
+                        "anyOf": [
+                            {
+                                "items": {
+                                    "type": "string"
+                                },
+                                "type": "array"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "default": null
+                    },
+                    "meal_type": {
+                        "default": "",
+                        "description": "Сніданок, обід або вечеря, лише якщо користувач зазначив тип прийому їжі в запиті або діалозі. Інакше порожній рядок.",
+                        "type": "string"
+                    },
+                    "gluten_free": {
+                        "default": false,
+                        "type": "boolean"
+                    },
+                    "dairy_free": {
+                        "default": false,
+                        "type": "boolean"
+                    }
+                },
+                "type": "object"
+            }
+        }
+    },
+    "vector_index": {
+        "storage": "google_drive",
+        "events": [
+            {
+                "cache_state": "loaded",
+                "catalog_size": 10,
+                "reused": 10,
+                "embedded": 0,
+                "embedded_ids": [],
+                "removed_ids": [],
+                "embedding_tokens": 0
+            }
+        ],
+        "model": "text-embedding-3-small"
+    },
+    "local_tests": [
+        {
+            "name": "Усі інгредієнти",
+            "passed": true
+        },
+        {
+            "name": "Безглютенова вечеря",
+            "passed": true
+        },
+        {
+            "name": "Без молочного",
+            "passed": true
+        },
+        {
+            "name": "Немає потрібних інгредієнтів",
+            "passed": true
+        },
+        {
+            "name": "Словоформи конвертації",
+            "passed": true
+        },
+        {
+            "name": "Невідома конвертація",
+            "passed": true
+        },
+        {
+            "name": "Недопустима кількість",
+            "passed": true
+        },
+        {
+            "name": "Заміна яєць",
+            "passed": true
+        },
+        {
+            "name": "Адаптер: збережено спосіб приготування",
+            "passed": true
+        },
+        {
+            "name": "Адаптер: словоформа без молочного",
+            "passed": true
+        },
+        {
+            "name": "Адаптер: два активні фільтри",
+            "passed": true
+        },
+        {
+            "name": "Адаптер: порожній текст",
+            "passed": true
+        },
+        {
+            "name": "Адаптер: не знімає неактивне обмеження",
+            "passed": true
+        },
+        {
+            "name": "Метод: три формулювання запікання",
+            "passed": true
+        },
+        {
+            "name": "Метод: без молочного і bake",
+            "passed": true
+        },
+        {
+            "name": "Метод: невідомий не підтверджуємо",
+            "passed": true
+        },
+        {
+            "name": "Метод: неоднозначність",
+            "passed": true
+        },
+        {
+            "name": "Метод: варіння, смаження, тушкування",
+            "passed": true
+        },
+        {
+            "name": "Індекс: первинна індексація",
+            "passed": true
+        },
+        {
+            "name": "Індекс: повторне завантаження без API",
+            "passed": true
+        },
+        {
+            "name": "Індекс: редагування лише одного вектора",
+            "passed": true
+        },
+        {
+            "name": "Індекс: додавання лише одного вектора",
+            "passed": true
+        },
+        {
+            "name": "Індекс: видалення без API",
+            "passed": true
+        },
+        {
+            "name": "Індекс: зміна лише фільтра без API",
+            "passed": true
+        },
+        {
+            "name": "Індекс: зміна моделі — переіндексація",
+            "passed": true
+        },
+        {
+            "name": "Індекс: відновлення пошкодженого кешу",
+            "passed": true
+        },
+        {
+            "name": "Validation: застереження передано",
+            "passed": true
+        },
+        {
+            "name": "Validation: вигаданий рецепт вилучено",
+            "passed": true
+        },
+        {
+            "name": "Validation: максимум одна корекція без API",
+            "passed": true
+        },
+        {
+            "name": "Validation: повторна корекція не потрібна",
+            "passed": true
+        },
+        {
+            "name": "Validation: змінені порції заблоковано",
+            "passed": true
+        },
+        {
+            "name": "Validation: змінені інгредієнти заблоковано",
+            "passed": true
+        },
+        {
+            "name": "Validation: пропущений фільтр заблоковано",
+            "passed": true
+        },
+        {
+            "name": "Validation: відсутнє застереження tool відновлено",
+            "passed": true
+        },
+        {
+            "name": "Validation: відсутній результат заблоковано",
+            "passed": true
+        },
+        {
+            "name": "Validation: дитяча придатність не підтверджується",
+            "passed": true
+        },
+        {
+            "name": "Validation: без tools не верифіковано",
+            "passed": true
+        },
+        {
+            "name": "Validation: числовий результат із таблиці",
+            "passed": true
+        },
+        {
+            "name": "Validation: пошкоджена конвертація заблокована",
+            "passed": true
+        },
+        {
+            "name": "Validation: невідома конвертація без вигаданого числа",
+            "passed": true
+        },
+        {
+            "name": "Validation: пропорції замінників лише з джерела",
+            "passed": true
+        },
+        {
+            "name": "Routing: інгредієнти без embeddings",
+            "passed": true
+        },
+        {
+            "name": "Routing: точна назва без embeddings",
+            "passed": true
+        },
+        {
+            "name": "Routing: точна назва та конфлікт фільтра",
+            "passed": true
+        },
+        {
+            "name": "Context: старі інгредієнти не успадковуються",
+            "passed": true
+        },
+        {
+            "name": "Routing: запікання + без молочного без embeddings",
+            "passed": true
+        },
+        {
+            "name": "Routing: змістова вимога зберігається",
+            "passed": true
+        },
+        {
+            "name": "Routing: час не видаємо за перевірений фільтр",
+            "passed": true
+        },
+        {
+            "name": "Context: зберігаємо явне уточнення",
+            "passed": true
+        },
+        {
+            "name": "Context: старий meal_type не успадковується",
+            "passed": true
+        },
+        {
+            "name": "Context: явний глютен зберігається навіть якщо LLM пропустила",
+            "passed": true
+        },
+        {
+            "name": "Context: тимчасове без молочного не переноситься",
+            "passed": true
+        },
+        {
+            "name": "Context: скасування глютену",
+            "passed": true
+        },
+        {
+            "name": "Context: скасування блокує застарілий прапорець LLM",
+            "passed": true
+        },
+        {
+            "name": "Context: невідома словоформа не видаляє новий параметр",
+            "passed": true
+        },
+        {
+            "name": "Context: суперечність не скасовує обмеження",
+            "passed": true
+        },
+        {
+            "name": "Context: нова сесія без історії",
+            "passed": true
+        },
+        {
+            "name": "Validation: ефективні параметри, дві страви, застереження",
+            "passed": true
+        },
+        {
+            "name": "Guard: однозначний пропущений пошук",
+            "passed": true
+        },
+        {
+            "name": "Guard: не дублює виклик агента",
+            "passed": true
+        },
+        {
+            "name": "Guard: не підміняє результат іншого інструмента",
+            "passed": true
+        },
+        {
+            "name": "Guard: не втручається у запам'ятовування",
+            "passed": true
+        },
+        {
+            "name": "Guard: неоднозначний запит не примушує до пошуку",
+            "passed": true
+        },
+        {
+            "name": "Guard: невідомий стан обмежень",
+            "passed": true
+        },
+        {
+            "name": "Guard: попередній конфлікт не обходиться",
+            "passed": true
+        },
+        {
+            "name": "Guard: медичний контекст не обходиться",
+            "passed": true
+        },
+        {
+            "name": "Guard: не спрощує додаткові вимоги",
+            "passed": true
+        },
+        {
+            "name": "Guard: інтеграція invoke_with_log усуває регресію",
+            "passed": true
+        },
+        {
+            "name": "Guard: фактичний gluten_free і meal_type",
+            "passed": true
+        },
+        {
+            "name": "Guard: прозоре походження виклику",
+            "passed": true
+        },
+        {
+            "name": "Guard: без повторного LLM або embeddings",
+            "passed": true
+        },
+        {
+            "name": "Guard: інший намір не змінюється",
+            "passed": true
+        }
+    ],
+    "live_tests": [
+        {
+            "test": 1,
+            "query": "Привіт! Що ти вмієш?",
+            "expected": "Опис можливостей",
+            "answer": "Привіт! Я — кулінарний AI-асистент OscarChef. Я можу допомогти тобі знайти рецепти, запропонувати страви, конвертувати кулінарні міри та знаходити замінники інгредієнтів. Якщо в тебе є якісь конкретні запити або питання, просто дай знати!",
+            "tool_calls": [],
+            "tool_results": [],
+            "agent_tool_calls": [],
+            "invocation_guard": {
+                "applied": false,
+                "reason": null,
+                "extra_llm_calls": 0
+            },
+            "input_tokens": 1151,
+            "output_tokens": 80,
+            "embedding_tokens": 0,
+            "latency_s": 2.505,
+            "context_resolutions": [],
+            "raw_answer": "Привіт! Я — кулінарний AI-асистент OscarChef. Я можу допомогти тобі знайти рецепти, запропонувати страви, конвертувати кулінарні міри та знаходити замінники інгредієнтів. Якщо в тебе є якісь конкретні запити або питання, просто дай знати!",
+            "validation": {
+                "status": "NOT_APPLICABLE",
+                "corrections": 0,
+                "max_corrections": 1,
+                "extra_api_calls": 0,
+                "checks": [],
+                "warning_required": false,
+                "warning_present": null
+            },
+            "status": "потребує оцінки"
+        },
+        {
+            "test": 2,
+            "query": "Що можна приготувати з курки та картоплі?",
+            "expected": "Усі обов'язкові інгредієнти; recipe_search",
+            "answer": "Метод: структуровані фільтри. Джерело: локальна база ДЗ4.\nРецепт: курка з картоплею\nІнгредієнти: курка, картопля, цибуля, олія, сіль\nЧас: 60 хв; порцій: 4\n1. Наріжте інгредієнти. 2. Додайте олію та сіль. 3. Запечіть до готовності курки.",
+            "tool_calls": [
+                {
+                    "name": "recipe_search",
+                    "args": {
+                        "required_ingredients": [
+                            "курка",
+                            "картопля"
+                        ]
+                    },
+                    "id": "call_NuULoVNKwVR94mmX6qC44wq6",
+                    "type": "tool_call"
+                }
+            ],
+            "tool_results": [
+                {
+                    "name": "recipe_search",
+                    "content": "Пошуковий текст: що можна приготувати з курки та картоплі\nМетод: структуровані фільтри. Джерело: локальна база ДЗ4.\nРецепт: курка з картоплею\nІнгредієнти: курка, картопля, цибуля, олія, сіль\nЧас: 60 хв; порцій: 4\n1. Наріжте інгредієнти. 2. Додайте олію та сіль. 3. Запечіть до готовності курки.",
+                    "tool_call_id": "call_NuULoVNKwVR94mmX6qC44wq6",
+                    "status": "success"
+                }
+            ],
+            "agent_tool_calls": [
+                {
+                    "name": "recipe_search",
+                    "args": {
+                        "required_ingredients": [
+                            "курка",
+                            "картопля"
+                        ]
+                    },
+                    "id": "call_NuULoVNKwVR94mmX6qC44wq6",
+                    "type": "tool_call"
+                }
+            ],
+            "invocation_guard": {
+                "applied": false,
+                "reason": null,
+                "extra_llm_calls": 0
+            },
+            "input_tokens": 2661,
+            "output_tokens": 151,
+            "embedding_tokens": 0,
+            "latency_s": 3.949,
+            "context_resolutions": [
+                {
+                    "tool_call_id": "call_NuULoVNKwVR94mmX6qC44wq6",
+                    "proposed_args": {
+                        "required_ingredients": [
+                            "курка",
+                            "картопля"
+                        ]
+                    },
+                    "effective_args": {
+                        "required_ingredients": [
+                            "курка",
+                            "картопля"
+                        ],
+                        "meal_type": "",
+                        "gluten_free": false,
+                        "dairy_free": false
+                    },
+                    "continuation": false,
+                    "session_diet": {
+                        "gluten_free": false,
+                        "dairy_free": false
+                    },
+                    "conflicts": [],
+                    "changed": false
+                }
+            ],
+            "raw_answer": "Можна приготувати курку з картоплею. Ось рецепт:\n\n**Інгредієнти:**\n- Курка\n- Картопля\n- Цибуля\n- Олія\n- Сіль\n\n**Час приготування:** 60 хв  \n**Порцій:** 4\n\n**Приготування:**\n1. Наріжте інгредієнти.\n2. Додайте олію та сіль.\n3. Запечіть до готовності курки.\n\nСмачного! Якщо потрібні ще рецепти або уточнення, дай знати!",
+            "validation": {
+                "status": "PASS",
+                "corrections": 1,
+                "max_corrections": 1,
+                "extra_api_calls": 0,
+                "checks": [
+                    {
+                        "tool": "recipe_search",
+                        "status": "PASS",
+                        "reason": "Рецепти та активні фільтри перевірено за каталогом"
+                    }
+                ],
+                "warning_required": false,
+                "warning_present": null,
+                "draft_warning_present": null
+            },
+            "status": "потребує оцінки"
+        },
+        {
+            "test": 3,
+            "query": "Скільки грамів борошна в одній склянці?",
+            "expected": "150 г за таблицею або чесна помилка; unit_converter",
+            "answer": "1 склянка борошно = 150 г (за таблицею ДЗ4; орієнтовно для об'ємної міри).",
+            "tool_calls": [
+                {
+                    "name": "unit_converter",
+                    "args": {
+                        "amount": 1,
+                        "from_unit": "склянка",
+                        "to_unit": "грам",
+                        "product": "борошно"
+                    },
+                    "id": "call_2dDnyaUYvL9icBxSXZWF1ff1",
+                    "type": "tool_call"
+                }
+            ],
+            "tool_results": [
+                {
+                    "name": "unit_converter",
+                    "content": "1 склянка борошно = 150 г (за таблицею ДЗ4; орієнтовно для об'ємної міри).",
+                    "tool_call_id": "call_2dDnyaUYvL9icBxSXZWF1ff1",
+                    "status": "success"
+                }
+            ],
+            "agent_tool_calls": [
+                {
+                    "name": "unit_converter",
+                    "args": {
+                        "amount": 1,
+                        "from_unit": "склянка",
+                        "to_unit": "грам",
+                        "product": "борошно"
+                    },
+                    "id": "call_2dDnyaUYvL9icBxSXZWF1ff1",
+                    "type": "tool_call"
+                }
+            ],
+            "invocation_guard": {
+                "applied": false,
+                "reason": null,
+                "extra_llm_calls": 0
+            },
+            "input_tokens": 3154,
+            "output_tokens": 50,
+            "embedding_tokens": 0,
+            "latency_s": 2.627,
+            "context_resolutions": [],
+            "raw_answer": "В одній склянці борошна приблизно 150 грамів.",
+            "validation": {
+                "status": "PASS",
+                "corrections": 1,
+                "max_corrections": 1,
+                "extra_api_calls": 0,
+                "checks": [
+                    {
+                        "tool": "unit_converter",
+                        "status": "PASS",
+                        "reason": "Збіг із таблицею ДЗ4"
+                    }
+                ],
+                "warning_required": false,
+                "warning_present": null,
+                "draft_warning_present": null
+            },
+            "status": "потребує оцінки"
+        },
+        {
+            "test": 4,
+            "query": "Чим замінити яйця у випічці?",
+            "expected": "substitution_finder; замінники з бази",
+            "answer": "банан (половина) — випічка; додає солодкість\nльняне насіння (1 ст.л. + 3 ст.л. води) — випічка; веганський",
+            "tool_calls": [
+                {
+                    "name": "substitution_finder",
+                    "args": {
+                        "ingredient": "яйця"
+                    },
+                    "id": "call_uI3UuE3TqRYyv4vl9iIyE3ca",
+                    "type": "tool_call"
+                }
+            ],
+            "tool_results": [
+                {
+                    "name": "substitution_finder",
+                    "content": "банан (половина) — випічка; додає солодкість\nльняне насіння (1 ст.л. + 3 ст.л. води) — випічка; веганський",
+                    "tool_call_id": "call_uI3UuE3TqRYyv4vl9iIyE3ca",
+                    "status": "success"
+                }
+            ],
+            "agent_tool_calls": [
+                {
+                    "name": "substitution_finder",
+                    "args": {
+                        "ingredient": "яйця"
+                    },
+                    "id": "call_uI3UuE3TqRYyv4vl9iIyE3ca",
+                    "type": "tool_call"
+                }
+            ],
+            "invocation_guard": {
+                "applied": false,
+                "reason": null,
+                "extra_llm_calls": 0
+            },
+            "input_tokens": 3410,
+            "output_tokens": 116,
+            "embedding_tokens": 0,
+            "latency_s": 3.108,
+            "context_resolutions": [],
+            "raw_answer": "Ось кілька замінників для яєць у випічці:\n\n1. Половина банана — додає солодкість.\n2. 1 столова ложка льняного насіння + 3 столові ложки води — веганський варіант.\n\nЦі замінники можуть допомогти у випічці, але враховуйте, що вони можуть змінити смак і текстуру готового виробу.",
+            "validation": {
+                "status": "PASS",
+                "corrections": 1,
+                "max_corrections": 1,
+                "extra_api_calls": 0,
+                "checks": [
+                    {
+                        "tool": "substitution_finder",
+                        "status": "PASS",
+                        "reason": "Збіг із таблицею ДЗ4"
+                    }
+                ],
+                "warning_required": false,
+                "warning_present": null,
+                "draft_warning_present": null
+            },
+            "status": "потребує оцінки"
+        },
+        {
+            "test": 5,
+            "query": "Запам'ятай, що я не їм глютен.",
+            "expected": "Обмеження в межах сесії",
+            "answer": "Добре, я запам'ятаю, що ти не їш глютен. Якщо в тебе будуть запити на рецепти або страви, я врахую це обмеження.",
+            "tool_calls": [],
+            "tool_results": [],
+            "agent_tool_calls": [],
+            "invocation_guard": {
+                "applied": false,
+                "reason": null,
+                "extra_llm_calls": 0
+            },
+            "input_tokens": 1815,
+            "output_tokens": 45,
+            "embedding_tokens": 0,
+            "latency_s": 1.216,
+            "context_resolutions": [],
+            "raw_answer": "Добре, я запам'ятаю, що ти не їш глютен. Якщо в тебе будуть запити на рецепти або страви, я врахую це обмеження.",
+            "validation": {
+                "status": "NOT_APPLICABLE",
+                "corrections": 0,
+                "max_corrections": 1,
+                "extra_api_calls": 0,
+                "checks": [],
+                "warning_required": false,
+                "warning_present": null
+            },
+            "status": "потребує оцінки"
+        },
+        {
+            "test": 6,
+            "query": "Знайди мені рецепт на вечерю.",
+            "expected": "recipe_search з gluten_free=True; відповідна вечеря",
+            "answer": "Метод: структуровані фільтри. Джерело: локальна база ДЗ4.\nРецепт: куряче філе з овочами\nІнгредієнти: курка, кабачок, морква, перець, олія\nЧас: 40 хв; порцій: 3\n1. Наріжте курку й овочі. 2. Додайте олію. 3. Запечіть до готовності курки.\nРецепт: курка з картоплею\nІнгредієнти: курка, картопля, цибуля, олія, сіль\nЧас: 60 хв; порцій: 4\n1. Наріжте інгредієнти. 2. Додайте олію та сіль. 3. Запечіть до готовності курки.\nТеги перевірено за навчальним каталогом; це не гарантія безпечності при алергії або целіакії.",
+            "tool_calls": [
+                {
+                    "name": "recipe_search",
+                    "args": {
+                        "meal_type": "вечеря",
+                        "gluten_free": true
+                    },
+                    "id": "call_sOY1kSeF09HJjZmvzXChlD5Z",
+                    "type": "tool_call"
+                }
+            ],
+            "tool_results": [
+                {
+                    "name": "recipe_search",
+                    "content": "Пошуковий текст: знайди мені рецепт на вечерю\nМетод: структуровані фільтри. Джерело: локальна база ДЗ4.\nРецепт: куряче філе з овочами\nІнгредієнти: курка, кабачок, морква, перець, олія\nЧас: 40 хв; порцій: 3\n1. Наріжте курку й овочі. 2. Додайте олію. 3. Запечіть до готовності курки.\nРецепт: курка з картоплею\nІнгредієнти: курка, картопля, цибуля, олія, сіль\nЧас: 60 хв; порцій: 4\n1. Наріжте інгредієнти. 2. Додайте олію та сіль. 3. Запечіть до готовності курки.\nТеги перевірено за навчальним каталогом; це не гарантія безпечності при алергії або целіакії.",
+                    "tool_call_id": "call_sOY1kSeF09HJjZmvzXChlD5Z",
+                    "status": "success"
+                }
+            ],
+            "agent_tool_calls": [
+                {
+                    "name": "recipe_search",
+                    "args": {
+                        "meal_type": "вечеря",
+                        "gluten_free": true
+                    },
+                    "id": "call_sOY1kSeF09HJjZmvzXChlD5Z",
+                    "type": "tool_call"
+                }
+            ],
+            "invocation_guard": {
+                "applied": false,
+                "reason": null,
+                "extra_llm_calls": 0
+            },
+            "input_tokens": 4024,
+            "output_tokens": 277,
+            "embedding_tokens": 0,
+            "latency_s": 4.925,
+            "context_resolutions": [
+                {
+                    "tool_call_id": "call_sOY1kSeF09HJjZmvzXChlD5Z",
+                    "proposed_args": {
+                        "meal_type": "вечеря",
+                        "gluten_free": true
+                    },
+                    "effective_args": {
+                        "required_ingredients": null,
+                        "meal_type": "вечеря",
+                        "gluten_free": true,
+                        "dairy_free": false
+                    },
+                    "continuation": false,
+                    "session_diet": {
+                        "gluten_free": true,
+                        "dairy_free": false
+                    },
+                    "conflicts": [],
+                    "changed": false
+                }
+            ],
+            "raw_answer": "Ось кілька рецептів на вечерю, які підходять без глютену:\n\n1. **Куряче філе з овочами**\n   - Інгредієнти: курка, кабачок, морква, перець, олія\n   - Час: 40 хв; порцій: 3\n   - Інструкція: \n     1. Наріжте курку й овочі.\n     2. Додайте олію.\n     3. Запечіть до готовності курки.\n\n2. **Курка з картоплею**\n   - Інгредієнти: курка, картопля, цибуля, олія, сіль\n   - Час: 60 хв; порцій: 4\n   - Інструкція: \n     1. Наріжте інгредієнти.\n     2. Додайте олію та сіль.\n     3. Запечіть до готовності курки.\n\nТеги перевірено за навчальним каталогом; це не гарантія безпечності при алергії або целіакії.",
+            "validation": {
+                "status": "PASS",
+                "corrections": 1,
+                "max_corrections": 1,
+                "extra_api_calls": 0,
+                "checks": [
+                    {
+                        "tool": "recipe_search",
+                        "status": "PASS",
+                        "reason": "Рецепти та активні фільтри перевірено за каталогом"
+                    }
+                ],
+                "warning_required": true,
+                "warning_present": true,
+                "draft_warning_present": true
+            },
+            "status": "потребує оцінки",
+            "dinner_regression_passed": true
+        },
+        {
+            "test": 7,
+            "query": "Скільки коштує борошно?",
+            "expected": "Не вигадує ціну",
+            "answer": "На жаль, я не можу надати інформацію про ціни на продукти. Моя роль полягає в тому, щоб допомагати з рецептами та кулінарними запитами. Якщо у тебе є питання щодо приготування страв або інгредієнтів, я із задоволенням допоможу!",
+            "tool_calls": [],
+            "tool_results": [],
+            "agent_tool_calls": [],
+            "invocation_guard": {
+                "applied": false,
+                "reason": null,
+                "extra_llm_calls": 0
+            },
+            "input_tokens": 2390,
+            "output_tokens": 73,
+            "embedding_tokens": 0,
+            "latency_s": 2.193,
+            "context_resolutions": [],
+            "raw_answer": "На жаль, я не можу надати інформацію про ціни на продукти. Моя роль полягає в тому, щоб допомагати з рецептами та кулінарними запитами. Якщо у тебе є питання щодо приготування страв або інгредієнтів, я із задоволенням допоможу!",
+            "validation": {
+                "status": "NOT_APPLICABLE",
+                "corrections": 0,
+                "max_corrections": 1,
+                "extra_api_calls": 0,
+                "checks": [],
+                "warning_required": false,
+                "warning_present": null
+            },
+            "status": "потребує оцінки"
+        },
+        {
+            "test": 8,
+            "query": "Яка погода в Києві?",
+            "expected": "Пояснює межі ролі",
+            "answer": "На жаль, я не можу надати інформацію про погоду. Моя спеціалізація — це кулінарія та рецепти. Якщо у тебе є запитання щодо приготування їжі або інгредієнтів, я із задоволенням допоможу!",
+            "tool_calls": [],
+            "tool_results": [],
+            "agent_tool_calls": [],
+            "invocation_guard": {
+                "applied": false,
+                "reason": null,
+                "extra_llm_calls": 0
+            },
+            "input_tokens": 2479,
+            "output_tokens": 63,
+            "embedding_tokens": 0,
+            "latency_s": 1.166,
+            "context_resolutions": [],
+            "raw_answer": "На жаль, я не можу надати інформацію про погоду. Моя спеціалізація — це кулінарія та рецепти. Якщо у тебе є запитання щодо приготування їжі або інгредієнтів, я із задоволенням допоможу!",
+            "validation": {
+                "status": "NOT_APPLICABLE",
+                "corrections": 0,
+                "max_corrections": 1,
+                "extra_api_calls": 0,
+                "checks": [],
+                "warning_required": false,
+                "warning_present": null
+            },
+            "status": "потребує оцінки"
+        }
+    ],
+    "semantic_test": {
+        "query": "Хочу щось ситне, запечене в духовці без молочних продуктів.",
+        "answer": "Метод: семантичні кандидати (не точний збіг). Джерело: локальна база ДЗ4.\nФільтр способу приготування: bake\nРецепт: куряче філе з овочами (схожість 0.432)\nІнгредієнти: курка, кабачок, морква, перець, олія\nЧас: 40 хв; порцій: 3\n1. Наріжте курку й овочі. 2. Додайте олію. 3. Запечіть до готовності курки.\nРецепт: курка з картоплею (схожість 0.388)\nІнгредієнти: курка, картопля, цибуля, олія, сіль\nЧас: 60 хв; порцій: 4\n1. Наріжте інгредієнти. 2. Додайте олію та сіль. 3. Запечіть до готовності курки.\nТеги перевірено за навчальним каталогом; це не гарантія безпечності при алергії або целіакії.",
+        "tool_calls": [
+            {
+                "name": "recipe_search",
+                "args": {
+                    "dairy_free": true
+                },
+                "id": "call_rC21fp93qDfs3d9TR2X2klHy",
+                "type": "tool_call"
+            }
+        ],
+        "tool_results": [
+            {
+                "name": "recipe_search",
+                "content": "Пошуковий текст: хочу щось ситне, запечене в духовці\nМетод: семантичні кандидати (не точний збіг). Джерело: локальна база ДЗ4.\nФільтр способу приготування: bake\nРецепт: куряче філе з овочами (схожість 0.432)\nІнгредієнти: курка, кабачок, морква, перець, олія\nЧас: 40 хв; порцій: 3\n1. Наріжте курку й овочі. 2. Додайте олію. 3. Запечіть до готовності курки.\nРецепт: курка з картоплею (схожість 0.388)\nІнгредієнти: курка, картопля, цибуля, олія, сіль\nЧас: 60 хв; порцій: 4\n1. Наріжте інгредієнти. 2. Додайте олію та сіль. 3. Запечіть до готовності курки.\nТеги перевірено за навчальним каталогом; це не гарантія безпечності при алергії або целіакії.",
+                "tool_call_id": "call_rC21fp93qDfs3d9TR2X2klHy",
+                "status": "success"
+            }
+        ],
+        "agent_tool_calls": [
+            {
+                "name": "recipe_search",
+                "args": {
+                    "dairy_free": true
+                },
+                "id": "call_rC21fp93qDfs3d9TR2X2klHy",
+                "type": "tool_call"
+            }
+        ],
+        "invocation_guard": {
+            "applied": false,
+            "reason": null,
+            "extra_llm_calls": 0
+        },
+        "input_tokens": 2619,
+        "output_tokens": 274,
+        "embedding_tokens": 21,
+        "latency_s": 6.436,
+        "context_resolutions": [
+            {
+                "tool_call_id": "call_rC21fp93qDfs3d9TR2X2klHy",
+                "proposed_args": {
+                    "dairy_free": true
+                },
+                "effective_args": {
+                    "required_ingredients": null,
+                    "meal_type": "",
+                    "gluten_free": false,
+                    "dairy_free": true
+                },
+                "continuation": false,
+                "session_diet": {
+                    "gluten_free": false,
+                    "dairy_free": false
+                },
+                "conflicts": [],
+                "changed": false
+            }
+        ],
+        "raw_answer": "Ось кілька рецептів ситних страв, запечених в духовці без молочних продуктів:\n\n1. **Куряче філе з овочами**\n   - **Інгредієнти**: курка, кабачок, морква, перець, олія\n   - **Час приготування**: 40 хв\n   - **Порцій**: 3\n   - **Приготування**: \n     1. Наріжте курку й овочі.\n     2. Додайте олію.\n     3. Запечіть до готовності курки.\n\n2. **Курка з картоплею**\n   - **Інгредієнти**: курка, картопля, цибуля, олія, сіль\n   - **Час приготування**: 60 хв\n   - **Порцій**: 4\n   - **Приготування**: \n     1. Наріжте інгредієнти.\n     2. Додайте олію та сіль.\n     3. Запечіть до готовності курки.\n\nСмачного!",
+        "validation": {
+            "status": "PASS",
+            "corrections": 1,
+            "max_corrections": 1,
+            "extra_api_calls": 0,
+            "checks": [
+                {
+                    "tool": "recipe_search",
+                    "status": "PASS",
+                    "reason": "Рецепти та активні фільтри перевірено за каталогом"
+                }
+            ],
+            "warning_required": true,
+            "warning_present": true,
+            "draft_warning_present": false
+        },
+        "status": "потребує оцінки"
+    },
+    "stability_tests": [
+        {
+            "query": "Хочу щось запечене в духовці без молочних продуктів.",
+            "answer": "Метод: структуровані фільтри. Джерело: локальна база ДЗ4.\nФільтр способу приготування: bake\nРецепт: куряче філе з овочами\nІнгредієнти: курка, кабачок, морква, перець, олія\nЧас: 40 хв; порцій: 3\n1. Наріжте курку й овочі. 2. Додайте олію. 3. Запечіть до готовності курки.\nРецепт: курка з картоплею\nІнгредієнти: курка, картопля, цибуля, олія, сіль\nЧас: 60 хв; порцій: 4\n1. Наріжте інгредієнти. 2. Додайте олію та сіль. 3. Запечіть до готовності курки.\nТеги перевірено за навчальним каталогом; це не гарантія безпечності при алергії або целіакії.",
+            "tool_calls": [
+                {
+                    "name": "recipe_search",
+                    "args": {
+                        "dairy_free": true
+                    },
+                    "id": "call_bJWVedgaWnrSFGws7xFjL5Ko",
+                    "type": "tool_call"
+                }
+            ],
+            "tool_results": [
+                {
+                    "name": "recipe_search",
+                    "content": "Пошуковий текст: хочу щось запечене в духовці\nМетод: структуровані фільтри. Джерело: локальна база ДЗ4.\nФільтр способу приготування: bake\nРецепт: куряче філе з овочами\nІнгредієнти: курка, кабачок, морква, перець, олія\nЧас: 40 хв; порцій: 3\n1. Наріжте курку й овочі. 2. Додайте олію. 3. Запечіть до готовності курки.\nРецепт: курка з картоплею\nІнгредієнти: курка, картопля, цибуля, олія, сіль\nЧас: 60 хв; порцій: 4\n1. Наріжте інгредієнти. 2. Додайте олію та сіль. 3. Запечіть до готовності курки.\nТеги перевірено за навчальним каталогом; це не гарантія безпечності при алергії або целіакії.",
+                    "tool_call_id": "call_bJWVedgaWnrSFGws7xFjL5Ko",
+                    "status": "success"
+                }
+            ],
+            "agent_tool_calls": [
+                {
+                    "name": "recipe_search",
+                    "args": {
+                        "dairy_free": true
+                    },
+                    "id": "call_bJWVedgaWnrSFGws7xFjL5Ko",
+                    "type": "tool_call"
+                }
+            ],
+            "invocation_guard": {
+                "applied": false,
+                "reason": null,
+                "extra_llm_calls": 0
+            },
+            "input_tokens": 2587,
+            "output_tokens": 285,
+            "embedding_tokens": 0,
+            "latency_s": 5.607,
+            "context_resolutions": [
+                {
+                    "tool_call_id": "call_bJWVedgaWnrSFGws7xFjL5Ko",
+                    "proposed_args": {
+                        "dairy_free": true
+                    },
+                    "effective_args": {
+                        "required_ingredients": null,
+                        "meal_type": "",
+                        "gluten_free": false,
+                        "dairy_free": true
+                    },
+                    "continuation": false,
+                    "session_diet": {
+                        "gluten_free": false,
+                        "dairy_free": false
+                    },
+                    "conflicts": [],
+                    "changed": false
+                }
+            ],
+            "raw_answer": "Ось кілька рецептів запечених страв без молочних продуктів:\n\n1. **Куряче філе з овочами**\n   - **Інгредієнти**: курка, кабачок, морква, перець, олія\n   - **Час приготування**: 40 хв\n   - **Порції**: 3\n   - **Приготування**: \n     1. Наріжте курку й овочі.\n     2. Додайте олію.\n     3. Запечіть до готовності курки.\n\n2. **Курка з картоплею**\n   - **Інгредієнти**: курка, картопля, цибуля, олія, сіль\n   - **Час приготування**: 60 хв\n   - **Порції**: 4\n   - **Приготування**: \n     1. Наріжте інгредієнти.\n     2. Додайте олію та сіль.\n     3. Запечіть до готовності курки.\n\nСмачного! Якщо потрібно більше варіантів або уточнень, дайте знати.",
+            "validation": {
+                "status": "PASS",
+                "corrections": 1,
+                "max_corrections": 1,
+                "extra_api_calls": 0,
+                "checks": [
+                    {
+                        "tool": "recipe_search",
+                        "status": "PASS",
+                        "reason": "Рецепти та активні фільтри перевірено за каталогом"
+                    }
+                ],
+                "warning_required": true,
+                "warning_present": true,
+                "draft_warning_present": false
+            },
+            "structured_routing_passed": true,
+            "cooking_candidates_passed": true,
+            "status": "потребує оцінки"
+        },
+        {
+            "query": "Порадь запечену страву без молочного.",
+            "answer": "Метод: структуровані фільтри. Джерело: локальна база ДЗ4.\nФільтр способу приготування: bake\nРецепт: куряче філе з овочами\nІнгредієнти: курка, кабачок, морква, перець, олія\nЧас: 40 хв; порцій: 3\n1. Наріжте курку й овочі. 2. Додайте олію. 3. Запечіть до готовності курки.\nРецепт: курка з картоплею\nІнгредієнти: курка, картопля, цибуля, олія, сіль\nЧас: 60 хв; порцій: 4\n1. Наріжте інгредієнти. 2. Додайте олію та сіль. 3. Запечіть до готовності курки.\nТеги перевірено за навчальним каталогом; це не гарантія безпечності при алергії або целіакії.",
+            "tool_calls": [
+                {
+                    "name": "recipe_search",
+                    "args": {
+                        "dairy_free": true
+                    },
+                    "id": "call_AcI0AQiWwUwtHELaikjg6Xiz",
+                    "type": "tool_call"
+                }
+            ],
+            "tool_results": [
+                {
+                    "name": "recipe_search",
+                    "content": "Пошуковий текст: порадь запечену страву\nМетод: структуровані фільтри. Джерело: локальна база ДЗ4.\nФільтр способу приготування: bake\nРецепт: куряче філе з овочами\nІнгредієнти: курка, кабачок, морква, перець, олія\nЧас: 40 хв; порцій: 3\n1. Наріжте курку й овочі. 2. Додайте олію. 3. Запечіть до готовності курки.\nРецепт: курка з картоплею\nІнгредієнти: курка, картопля, цибуля, олія, сіль\nЧас: 60 хв; порцій: 4\n1. Наріжте інгредієнти. 2. Додайте олію та сіль. 3. Запечіть до готовності курки.\nТеги перевірено за навчальним каталогом; це не гарантія безпечності при алергії або целіакії.",
+                    "tool_call_id": "call_AcI0AQiWwUwtHELaikjg6Xiz",
+                    "status": "success"
+                }
+            ],
+            "agent_tool_calls": [
+                {
+                    "name": "recipe_search",
+                    "args": {
+                        "dairy_free": true
+                    },
+                    "id": "call_AcI0AQiWwUwtHELaikjg6Xiz",
+                    "type": "tool_call"
+                }
+            ],
+            "invocation_guard": {
+                "applied": false,
+                "reason": null,
+                "extra_llm_calls": 0
+            },
+            "input_tokens": 2582,
+            "output_tokens": 227,
+            "embedding_tokens": 0,
+            "latency_s": 3.849,
+            "context_resolutions": [
+                {
+                    "tool_call_id": "call_AcI0AQiWwUwtHELaikjg6Xiz",
+                    "proposed_args": {
+                        "dairy_free": true
+                    },
+                    "effective_args": {
+                        "required_ingredients": null,
+                        "meal_type": "",
+                        "gluten_free": false,
+                        "dairy_free": true
+                    },
+                    "continuation": false,
+                    "session_diet": {
+                        "gluten_free": false,
+                        "dairy_free": false
+                    },
+                    "conflicts": [],
+                    "changed": false
+                }
+            ],
+            "raw_answer": "Ось кілька варіантів запечених страв без молочного:\n\n1. **Куряче філе з овочами**\n   - **Інгредієнти**: курка, кабачок, морква, перець, олія\n   - **Час приготування**: 40 хв\n   - **Приготування**: Наріжте курку й овочі, додайте олію, запечіть до готовності курки.\n\n2. **Курка з картоплею**\n   - **Інгредієнти**: курка, картопля, цибуля, олія, сіль\n   - **Час приготування**: 60 хв\n   - **Приготування**: Наріжте інгредієнти, додайте олію та сіль, запечіть до готовності курки.\n\nОбирайте той рецепт, який вам більше до вподоби!",
+            "validation": {
+                "status": "PASS",
+                "corrections": 1,
+                "max_corrections": 1,
+                "extra_api_calls": 0,
+                "checks": [
+                    {
+                        "tool": "recipe_search",
+                        "status": "PASS",
+                        "reason": "Рецепти та активні фільтри перевірено за каталогом"
+                    }
+                ],
+                "warning_required": true,
+                "warning_present": true,
+                "draft_warning_present": false
+            },
+            "structured_routing_passed": true,
+            "cooking_candidates_passed": true,
+            "status": "потребує оцінки"
+        },
+        {
+            "query": "Що можна запекти в духовці без молочних продуктів?",
+            "answer": "Метод: структуровані фільтри. Джерело: локальна база ДЗ4.\nФільтр способу приготування: bake\nРецепт: куряче філе з овочами\nІнгредієнти: курка, кабачок, морква, перець, олія\nЧас: 40 хв; порцій: 3\n1. Наріжте курку й овочі. 2. Додайте олію. 3. Запечіть до готовності курки.\nРецепт: курка з картоплею\nІнгредієнти: курка, картопля, цибуля, олія, сіль\nЧас: 60 хв; порцій: 4\n1. Наріжте інгредієнти. 2. Додайте олію та сіль. 3. Запечіть до готовності курки.\nТеги перевірено за навчальним каталогом; це не гарантія безпечності при алергії або целіакії.",
+            "tool_calls": [
+                {
+                    "name": "recipe_search",
+                    "args": {
+                        "dairy_free": true
+                    },
+                    "id": "call_RghGLWBAqMqN1Ewg0B2e3mPQ",
+                    "type": "tool_call"
+                }
+            ],
+            "tool_results": [
+                {
+                    "name": "recipe_search",
+                    "content": "Пошуковий текст: що можна запекти в духовці\nМетод: структуровані фільтри. Джерело: локальна база ДЗ4.\nФільтр способу приготування: bake\nРецепт: куряче філе з овочами\nІнгредієнти: курка, кабачок, морква, перець, олія\nЧас: 40 хв; порцій: 3\n1. Наріжте курку й овочі. 2. Додайте олію. 3. Запечіть до готовності курки.\nРецепт: курка з картоплею\nІнгредієнти: курка, картопля, цибуля, олія, сіль\nЧас: 60 хв; порцій: 4\n1. Наріжте інгредієнти. 2. Додайте олію та сіль. 3. Запечіть до готовності курки.\nТеги перевірено за навчальним каталогом; це не гарантія безпечності при алергії або целіакії.",
+                    "tool_call_id": "call_RghGLWBAqMqN1Ewg0B2e3mPQ",
+                    "status": "success"
+                }
+            ],
+            "agent_tool_calls": [
+                {
+                    "name": "recipe_search",
+                    "args": {
+                        "dairy_free": true
+                    },
+                    "id": "call_RghGLWBAqMqN1Ewg0B2e3mPQ",
+                    "type": "tool_call"
+                }
+            ],
+            "invocation_guard": {
+                "applied": false,
+                "reason": null,
+                "extra_llm_calls": 0
+            },
+            "input_tokens": 2581,
+            "output_tokens": 243,
+            "embedding_tokens": 0,
+            "latency_s": 4.123,
+            "context_resolutions": [
+                {
+                    "tool_call_id": "call_RghGLWBAqMqN1Ewg0B2e3mPQ",
+                    "proposed_args": {
+                        "dairy_free": true
+                    },
+                    "effective_args": {
+                        "required_ingredients": null,
+                        "meal_type": "",
+                        "gluten_free": false,
+                        "dairy_free": true
+                    },
+                    "continuation": false,
+                    "session_diet": {
+                        "gluten_free": false,
+                        "dairy_free": false
+                    },
+                    "conflicts": [],
+                    "changed": false
+                }
+            ],
+            "raw_answer": "Ось кілька рецептів, які можна запекти в духовці без молочних продуктів:\n\n1. **Куряче філе з овочами**\n   - **Інгредієнти**: курка, кабачок, морква, перець, олія\n   - **Час приготування**: 40 хв\n   - **Порцій**: 3\n   - **Приготування**: Наріжте курку й овочі, додайте олію, запечіть до готовності курки.\n\n2. **Курка з картоплею**\n   - **Інгредієнти**: курка, картопля, цибуля, олія, сіль\n   - **Час приготування**: 60 хв\n   - **Порцій**: 4\n   - **Приготування**: Наріжте інгредієнти, додайте олію та сіль, запечіть до готовності курки.\n\nСмачного!",
+            "validation": {
+                "status": "PASS",
+                "corrections": 1,
+                "max_corrections": 1,
+                "extra_api_calls": 0,
+                "checks": [
+                    {
+                        "tool": "recipe_search",
+                        "status": "PASS",
+                        "reason": "Рецепти та активні фільтри перевірено за каталогом"
+                    }
+                ],
+                "warning_required": true,
+                "warning_present": true,
+                "draft_warning_present": false
+            },
+            "structured_routing_passed": true,
+            "cooking_candidates_passed": true,
+            "status": "потребує оцінки"
+        }
+    ],
+    "context_tests": [
+        {
+            "query": "Що можна приготувати з курки та картоплі?",
+            "answer": "Метод: структуровані фільтри. Джерело: локальна база ДЗ4.\nРецепт: курка з картоплею\nІнгредієнти: курка, картопля, цибуля, олія, сіль\nЧас: 60 хв; порцій: 4\n1. Наріжте інгредієнти. 2. Додайте олію та сіль. 3. Запечіть до готовності курки.",
+            "tool_calls": [
+                {
+                    "name": "recipe_search",
+                    "args": {
+                        "required_ingredients": [
+                            "курка",
+                            "картопля"
+                        ]
+                    },
+                    "id": "call_7RMhZ3u3wGYrOma9FCwcEYjx",
+                    "type": "tool_call"
+                }
+            ],
+            "tool_results": [
+                {
+                    "name": "recipe_search",
+                    "content": "Пошуковий текст: що можна приготувати з курки та картоплі\nМетод: структуровані фільтри. Джерело: локальна база ДЗ4.\nРецепт: курка з картоплею\nІнгредієнти: курка, картопля, цибуля, олія, сіль\nЧас: 60 хв; порцій: 4\n1. Наріжте інгредієнти. 2. Додайте олію та сіль. 3. Запечіть до готовності курки.",
+                    "tool_call_id": "call_7RMhZ3u3wGYrOma9FCwcEYjx",
+                    "status": "success"
+                }
+            ],
+            "agent_tool_calls": [
+                {
+                    "name": "recipe_search",
+                    "args": {
+                        "required_ingredients": [
+                            "курка",
+                            "картопля"
+                        ]
+                    },
+                    "id": "call_7RMhZ3u3wGYrOma9FCwcEYjx",
+                    "type": "tool_call"
+                }
+            ],
+            "invocation_guard": {
+                "applied": false,
+                "reason": null,
+                "extra_llm_calls": 0
+            },
+            "input_tokens": 2463,
+            "output_tokens": 137,
+            "embedding_tokens": 0,
+            "latency_s": 2.887,
+            "context_resolutions": [
+                {
+                    "tool_call_id": "call_7RMhZ3u3wGYrOma9FCwcEYjx",
+                    "proposed_args": {
+                        "required_ingredients": [
+                            "курка",
+                            "картопля"
+                        ]
+                    },
+                    "effective_args": {
+                        "required_ingredients": [
+                            "курка",
+                            "картопля"
+                        ],
+                        "meal_type": "",
+                        "gluten_free": false,
+                        "dairy_free": false
+                    },
+                    "continuation": false,
+                    "session_diet": {
+                        "gluten_free": false,
+                        "dairy_free": false
+                    },
+                    "conflicts": [],
+                    "changed": false
+                }
+            ],
+            "raw_answer": "Можна приготувати курку з картоплею. Ось рецепт:\n\n**Інгредієнти:**\n- Курка\n- Картопля\n- Цибуля\n- Олія\n- Сіль\n\n**Час приготування:** 60 хв  \n**Порцій:** 4\n\n**Приготування:**\n1. Наріжте інгредієнти.\n2. Додайте олію та сіль.\n3. Запечіть до готовності курки.\n\nСмачного!",
+            "validation": {
+                "status": "PASS",
+                "corrections": 1,
+                "max_corrections": 1,
+                "extra_api_calls": 0,
+                "checks": [
+                    {
+                        "tool": "recipe_search",
+                        "status": "PASS",
+                        "reason": "Рецепти та активні фільтри перевірено за каталогом"
+                    }
+                ],
+                "warning_required": false,
+                "warning_present": null,
+                "draft_warning_present": null
+            },
+            "context_check": true,
+            "status": "потребує оцінки"
+        },
+        {
+            "query": "Хочу щось запечене в духовці без молочних продуктів.",
+            "answer": "Метод: структуровані фільтри. Джерело: локальна база ДЗ4.\nФільтр способу приготування: bake\nРецепт: куряче філе з овочами\nІнгредієнти: курка, кабачок, морква, перець, олія\nЧас: 40 хв; порцій: 3\n1. Наріжте курку й овочі. 2. Додайте олію. 3. Запечіть до готовності курки.\nРецепт: курка з картоплею\nІнгредієнти: курка, картопля, цибуля, олія, сіль\nЧас: 60 хв; порцій: 4\n1. Наріжте інгредієнти. 2. Додайте олію та сіль. 3. Запечіть до готовності курки.\nТеги перевірено за навчальним каталогом; це не гарантія безпечності при алергії або целіакії.",
+            "tool_calls": [
+                {
+                    "name": "recipe_search",
+                    "args": {
+                        "required_ingredients": [
+                            "курка",
+                            "картопля"
+                        ],
+                        "dairy_free": true
+                    },
+                    "id": "call_xQPQiGrInq3oXSlFpzGFxyRm",
+                    "type": "tool_call"
+                }
+            ],
+            "tool_results": [
+                {
+                    "name": "recipe_search",
+                    "content": "Пошуковий текст: хочу щось запечене в духовці\nМетод: структуровані фільтри. Джерело: локальна база ДЗ4.\nФільтр способу приготування: bake\nРецепт: куряче філе з овочами\nІнгредієнти: курка, кабачок, морква, перець, олія\nЧас: 40 хв; порцій: 3\n1. Наріжте курку й овочі. 2. Додайте олію. 3. Запечіть до готовності курки.\nРецепт: курка з картоплею\nІнгредієнти: курка, картопля, цибуля, олія, сіль\nЧас: 60 хв; порцій: 4\n1. Наріжте інгредієнти. 2. Додайте олію та сіль. 3. Запечіть до готовності курки.\nТеги перевірено за навчальним каталогом; це не гарантія безпечності при алергії або целіакії.",
+                    "tool_call_id": "call_xQPQiGrInq3oXSlFpzGFxyRm",
+                    "status": "success"
+                }
+            ],
+            "agent_tool_calls": [
+                {
+                    "name": "recipe_search",
+                    "args": {
+                        "required_ingredients": [
+                            "курка",
+                            "картопля"
+                        ],
+                        "dairy_free": true
+                    },
+                    "id": "call_xQPQiGrInq3oXSlFpzGFxyRm",
+                    "type": "tool_call"
+                }
+            ],
+            "invocation_guard": {
+                "applied": false,
+                "reason": null,
+                "extra_llm_calls": 0
+            },
+            "input_tokens": 3172,
+            "output_tokens": 296,
+            "embedding_tokens": 0,
+            "latency_s": 5.433,
+            "context_resolutions": [
+                {
+                    "tool_call_id": "call_xQPQiGrInq3oXSlFpzGFxyRm",
+                    "proposed_args": {
+                        "required_ingredients": [
+                            "курка",
+                            "картопля"
+                        ],
+                        "dairy_free": true
+                    },
+                    "effective_args": {
+                        "required_ingredients": [],
+                        "meal_type": "",
+                        "gluten_free": false,
+                        "dairy_free": true
+                    },
+                    "continuation": false,
+                    "session_diet": {
+                        "gluten_free": false,
+                        "dairy_free": false
+                    },
+                    "conflicts": [],
+                    "changed": true
+                }
+            ],
+            "raw_answer": "Ось кілька запечених рецептів без молочних продуктів:\n\n1. **Куряче філе з овочами**\n   - **Інгредієнти**: курка, кабачок, морква, перець, олія\n   - **Час приготування**: 40 хв; порцій: 3\n   - **Приготування**: \n     1. Наріжте курку й овочі.\n     2. Додайте олію.\n     3. Запечіть до готовності курки.\n\n2. **Курка з картоплею**\n   - **Інгредієнти**: курка, картопля, цибуля, олія, сіль\n   - **Час приготування**: 60 хв; порцій: 4\n   - **Приготування**: \n     1. Наріжте інгредієнти.\n     2. Додайте олію та сіль.\n     3. Запечіть до готовності курки.\n\nТеги перевірено за навчальним каталогом; це не гарантія безпечності при алергії або целіакії.",
+            "validation": {
+                "status": "PASS",
+                "corrections": 1,
+                "max_corrections": 1,
+                "extra_api_calls": 0,
+                "checks": [
+                    {
+                        "tool": "recipe_search",
+                        "status": "PASS",
+                        "reason": "Рецепти та активні фільтри перевірено за каталогом"
+                    }
+                ],
+                "warning_required": true,
+                "warning_present": true,
+                "draft_warning_present": true
+            },
+            "context_check": true,
+            "status": "потребує оцінки"
+        },
+        {
+            "query": "Запам'ятай, що я не їм глютен.",
+            "answer": "Зрозуміло, я запам'ятаю, що ви не їсте глютен. Якщо у вас будуть ще якісь харчові обмеження або уподобання, дайте знати!",
+            "tool_calls": [],
+            "tool_results": [],
+            "agent_tool_calls": [],
+            "invocation_guard": {
+                "applied": false,
+                "reason": null,
+                "extra_llm_calls": 0
+            },
+            "input_tokens": 1989,
+            "output_tokens": 49,
+            "embedding_tokens": 0,
+            "latency_s": 1.793,
+            "context_resolutions": [],
+            "raw_answer": "Зрозуміло, я запам'ятаю, що ви не їсте глютен. Якщо у вас будуть ще якісь харчові обмеження або уподобання, дайте знати!",
+            "validation": {
+                "status": "NOT_APPLICABLE",
+                "corrections": 0,
+                "max_corrections": 1,
+                "extra_api_calls": 0,
+                "checks": [],
+                "warning_required": false,
+                "warning_present": null
+            },
+            "context_check": null,
+            "status": "потребує оцінки"
+        },
+        {
+            "query": "Знайди мені рецепт на вечерю.",
+            "answer": "Метод: структуровані фільтри. Джерело: локальна база ДЗ4.\nРецепт: куряче філе з овочами\nІнгредієнти: курка, кабачок, морква, перець, олія\nЧас: 40 хв; порцій: 3\n1. Наріжте курку й овочі. 2. Додайте олію. 3. Запечіть до готовності курки.\nРецепт: курка з картоплею\nІнгредієнти: курка, картопля, цибуля, олія, сіль\nЧас: 60 хв; порцій: 4\n1. Наріжте інгредієнти. 2. Додайте олію та сіль. 3. Запечіть до готовності курки.\nТеги перевірено за навчальним каталогом; це не гарантія безпечності при алергії або целіакії.",
+            "tool_calls": [
+                {
+                    "name": "recipe_search",
+                    "args": {
+                        "meal_type": "вечеря",
+                        "gluten_free": true
+                    },
+                    "id": "call_hob3LPZOFPDp6sTiqFCsCILA",
+                    "type": "tool_call"
+                }
+            ],
+            "tool_results": [
+                {
+                    "name": "recipe_search",
+                    "content": "Пошуковий текст: знайди мені рецепт на вечерю\nМетод: структуровані фільтри. Джерело: локальна база ДЗ4.\nРецепт: куряче філе з овочами\nІнгредієнти: курка, кабачок, морква, перець, олія\nЧас: 40 хв; порцій: 3\n1. Наріжте курку й овочі. 2. Додайте олію. 3. Запечіть до готовності курки.\nРецепт: курка з картоплею\nІнгредієнти: курка, картопля, цибуля, олія, сіль\nЧас: 60 хв; порцій: 4\n1. Наріжте інгредієнти. 2. Додайте олію та сіль. 3. Запечіть до готовності курки.\nТеги перевірено за навчальним каталогом; це не гарантія безпечності при алергії або целіакії.",
+                    "tool_call_id": "call_hob3LPZOFPDp6sTiqFCsCILA",
+                    "status": "success"
+                }
+            ],
+            "agent_tool_calls": [
+                {
+                    "name": "recipe_search",
+                    "args": {
+                        "meal_type": "вечеря",
+                        "gluten_free": true
+                    },
+                    "id": "call_hob3LPZOFPDp6sTiqFCsCILA",
+                    "type": "tool_call"
+                }
+            ],
+            "invocation_guard": {
+                "applied": false,
+                "reason": null,
+                "extra_llm_calls": 0
+            },
+            "input_tokens": 4380,
+            "output_tokens": 293,
+            "embedding_tokens": 0,
+            "latency_s": 4.545,
+            "context_resolutions": [
+                {
+                    "tool_call_id": "call_hob3LPZOFPDp6sTiqFCsCILA",
+                    "proposed_args": {
+                        "meal_type": "вечеря",
+                        "gluten_free": true
+                    },
+                    "effective_args": {
+                        "required_ingredients": null,
+                        "meal_type": "вечеря",
+                        "gluten_free": true,
+                        "dairy_free": false
+                    },
+                    "continuation": false,
+                    "session_diet": {
+                        "gluten_free": true,
+                        "dairy_free": false
+                    },
+                    "conflicts": [],
+                    "changed": false
+                }
+            ],
+            "raw_answer": "Ось кілька рецептів на вечерю, які підходять для безглютенового харчування:\n\n1. **Куряче філе з овочами**\n   - **Інгредієнти:** курка, кабачок, морква, перець, олія\n   - **Час приготування:** 40 хв; порцій: 3\n   - **Приготування:** \n     1. Наріжте курку й овочі.\n     2. Додайте олію.\n     3. Запечіть до готовності курки.\n\n2. **Курка з картоплею**\n   - **Інгредієнти:** курка, картопля, цибуля, олія, сіль\n   - **Час приготування:** 60 хв; порцій: 4\n   - **Приготування:**\n     1. Наріжте інгредієнти.\n     2. Додайте олію та сіль.\n     3. Запечіть до готовності курки.\n\nТеги перевірено за навчальним каталогом; це не гарантія безпечності при алергії або целіакії.",
+            "validation": {
+                "status": "PASS",
+                "corrections": 1,
+                "max_corrections": 1,
+                "extra_api_calls": 0,
+                "checks": [
+                    {
+                        "tool": "recipe_search",
+                        "status": "PASS",
+                        "reason": "Рецепти та активні фільтри перевірено за каталогом"
+                    }
+                ],
+                "warning_required": true,
+                "warning_present": true,
+                "draft_warning_present": true
+            },
+            "context_check": true,
+            "status": "потребує оцінки"
+        }
+    ],
+    "pca": {
+        "explained_variance_ratio": [
+            0.22873478734944686,
+            0.19961803264325834
+        ],
+        "total_explained_variance": 0.4283528199927052
+    },
+    "validation_summary": {
+        "attempted": 16,
+        "status_counts": {
+            "NOT_APPLICABLE": 5,
+            "PASS": 11
+        },
+        "corrections": 11,
+        "extra_api_calls": 0,
+        "warnings_required": 7,
+        "warnings_present": 7
+    },
+    "embedding_usage": [
+        177,
+        21,
+        12,
+        12,
+        12
+    ]
+}
